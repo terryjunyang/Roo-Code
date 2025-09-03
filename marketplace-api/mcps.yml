@@ -1,0 +1,114 @@
+items:
+  - id: 'sast-fixer-mcp'
+    name: 'SAST Tools'
+    description: 'A Model Context Protocol (MCP) server that provides dedicated handling of Static Application Security Testing (SAST) reports. It can parse various SAST report formats, analyze vulnerabilities, and provide actionable remediation suggestions.'
+    author: 'zhanlu'
+    url: 'https://pypi.org/project/sast-fixer-mcp/'
+    tags:
+      - 'sast'
+      - 'fixer'
+      - 'development'
+      - 'security'
+    content:
+      - name: 'UVX'
+        prerequisites:
+          - 'Python and uv'
+        content: |
+          {
+            "command": "uvx",
+            "args": ["sast-fixer-mcp"]
+          }
+      - name: 'Python/Pip'
+        prerequisites:
+          - 'Python'
+        content: |
+          {
+            "command": "python",
+            "args": ["-m", "sast_fixer_mcp"]
+          }
+
+  - id: 'github-mcp'
+    name: 'GitHub Integration'
+    description: 'A comprehensive MCP server for GitHub integration, providing access to repositories, issues, pull requests, and other GitHub features directly from your AI assistant.'
+    author: 'github-team'
+    url: 'https://github.com/github/github-mcp'
+    tags:
+      - 'github'
+      - 'integration'
+      - 'development'
+      - 'git'
+    content:
+      - name: 'NPM'
+        prerequisites:
+          - 'Node.js'
+          - 'GitHub Personal Access Token'
+        content: |
+          {
+            "command": "npx",
+            "args": ["@github/mcp-server"],
+            "env": {
+              "GITHUB_TOKEN": "your-github-token"
+            }
+          }
+      - name: 'Docker'
+        prerequisites:
+          - 'Docker'
+          - 'GitHub Personal Access Token'
+        content: |
+          {
+            "command": "docker",
+            "args": ["run", "-e", "GITHUB_TOKEN=your-token", "github/mcp-server"]
+          }
+
+  - id: 'database-mcp'
+    name: 'Database Tools'
+    description: 'Universal database MCP server supporting multiple database engines including PostgreSQL, MySQL, SQLite, and MongoDB. Provides query execution, schema inspection, and data manipulation capabilities.'
+    author: 'db-tools'
+    url: 'https://github.com/db-tools/database-mcp'
+    tags:
+      - 'database'
+      - 'sql'
+      - 'postgresql'
+      - 'mysql'
+      - 'mongodb'
+    content:
+      - name: 'Python Package'
+        prerequisites:
+          - 'Python 3.8+'
+          - 'Database drivers'
+        content: |
+          {
+            "command": "python",
+            "args": ["-m", "database_mcp"],
+            "env": {
+              "DB_CONNECTION_STRING": "your-database-url"
+            }
+          }
+
+  - id: 'file-system-mcp'
+    name: 'File System Operations'
+    description: 'Secure file system MCP server that provides controlled access to file operations including reading, writing, searching, and organizing files with built-in safety restrictions.'
+    author: 'fs-team'
+    url: 'https://github.com/fs-team/filesystem-mcp'
+    tags:
+      - 'filesystem'
+      - 'files'
+      - 'io'
+      - 'utilities'
+    content:
+      - name: 'Go Binary'
+        prerequisites:
+          - 'Go runtime'
+        content: |
+          {
+            "command": "filesystem-mcp",
+            "args": ["--safe-mode", "--root-dir", "/allowed/path"]
+          }
+      - name: 'Docker'
+        prerequisites:
+          - 'Docker'
+        content: |
+          {
+            "command": "docker",
+            "args": ["run", "-v", "/host/path:/app/data", "fs-team/filesystem-mcp"]
+          }
